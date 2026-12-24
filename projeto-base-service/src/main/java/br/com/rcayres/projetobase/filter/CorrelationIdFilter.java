@@ -16,8 +16,11 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
         String id = UUID.randomUUID().toString();
         request.setAttribute("correlationId", id);
         response.setHeader("X-Correlation-ID", id);
-        try (var ignored = MDC.putCloseable("correlationId", id)) {
+        MDC.put("correlationId", id);
+        try {
             chain.doFilter(request, response);
+        } finally {
+            MDC.remove("correlationId");
         }
     }
 }

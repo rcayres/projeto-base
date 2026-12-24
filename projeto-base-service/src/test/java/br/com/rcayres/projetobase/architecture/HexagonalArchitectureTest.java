@@ -71,7 +71,7 @@ class HexagonalArchitectureTest {
     void adaptadoresDeSaidaImplementamPortasDoNucleo() {
         var adapters = PRODUCTION.stream()
                 .filter(resideInAPackage(ROOT + ".repository.."))
-                .filter(JavaClass::isTopLevelClass)
+                .filter(type -> type.isTopLevelClass())
                 .filter(type -> !type.isInterface())
                 .toList();
         assertFalse(adapters.isEmpty(), "Esperado adaptador de saída na aplicação de referência");
