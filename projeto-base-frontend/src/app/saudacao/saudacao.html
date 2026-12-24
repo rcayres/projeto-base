@@ -1,0 +1,7 @@
+<main>
+  <small>projeto-base</small>
+  <h1 aria-live="polite">{{ mensagem() }}</h1>
+  @if (falha()) {
+    <button type="button" (click)="consultar()">Tentar novamente</button>
+  }
+</main>

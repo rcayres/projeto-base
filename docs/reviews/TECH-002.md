@@ -1,0 +1,6 @@
+# Review TECH-002 - integração validada, aguardando aceite
+22–23/12/2026 | Orquestrador | Plano aceito pelo usuário com “aprovado, executar”. Última referência expressa: db_rcayres e schema projeto_base. Sem autorização para escrever no banco. A descoberta de outro catálogo não altera o destino.
+- Consultas e proteção: Git ausente. Inventário e backup .cache/TECH-002-antes.zip com 82 arquivos. Pasta externa não renomeada por ser a raiz ativa. Módulos renomeados com Rename-Item. Sem mudança permanente do sistema.
+- Implementação com delegação para frontend, DevOps e gerador. Backend, arquitetura, documentação e validação integrada pelo pai. Sem parecer humano ou revisão independente completa. Ver [ADR-002](../tecnica/adr/ADR-002.md), [implementação](../implementacoes/TECH-002.md) e [testes](../testes/TECH-002.md).
+- JAR projeto-base-service/target/0.4.0/projeto-base-service-0.4.0.jar. SHA-256 E46CE97F32AEC9FB042E873F75785426970E6C9EB25FB364756E7B89EEE3310A. Não promover sem smoke e homologação.
+- 23/12/2026 — Após cadastro pelo usuário, JDBC, API e título Angular coincidiram em “Olá, jovem!” no ID 1. Smoke aprovado com o JAR acima em http://127.0.0.1:8080/ (PID 23272). Sem escrita pelo agente ou novo build. Aceite humano pendente. Consultar testes para a limitação do console.

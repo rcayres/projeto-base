@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/db_rcayres?currentSchema=projeto_base}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD}
+    hikari:
+      read-only: true
+      minimum-idle: 1
+      maximum-pool-size: 5
+      connection-timeout: 10000
+  jpa:
+    properties:
+      hibernate:
+        default_schema: ${DB_SCHEMA:projeto_base}

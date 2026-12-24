@@ -1,0 +1,5 @@
+body { margin: 0; background: #edf5f4; color: #10343c; font: 1rem system-ui; }
+main { margin: 22vh auto; width: min(85%, 42rem); }
+small { letter-spacing: .2em; font-weight: 700; color: #086b65; }
+h1 { font-size: clamp(2rem, 7vw, 5rem); line-height: 1.1; }
+button { padding: 1rem 1.5rem; background: #086b65; color: white; border: none; border-radius: .6rem; cursor: pointer; }
