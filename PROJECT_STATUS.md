@@ -1,5 +1,14 @@
 # Estado do Projeto Base
-## Situação atual · 23/12/2026
+## Situação atual — 24/12/2026
+TECH-003 · 0.4.0 · refactor/tech-003-organizacao-pacotes · Orquestrador · Em review. Homologação confirmada. CA03 corrigido e testado. Maven e gerador aprovados. O pacote reutiliza a interface homologada, conferida por hash. A sandbox bloqueou a nova execução Angular. Ver docs/reviews/TECH-003.md.
+
+## Registro anterior · 24/12/2026
+TECH-003 · 0.4.0 · refactor/tech-003-organizacao-pacotes · Orquestrador · Bloqueada na revisão do CA03. Homologação confirmada pelo usuário. Gerador aprovado em 9/9 testes. Aguardando autorização para corrigir a mensagem HTTP 500 e repetir a validação. Ver docs/reviews/TECH-003.md.
+
+## Registro anterior · 24/12/2026
+TECH-003 · 0.4.0 · develop · Orquestrador · Em review. Estrutura, build e interface validados em 8081. Pendente aceite humano e teste de junção em ambiente compatível. Ver docs/reviews/TECH-003.md. Não presumir serviço ativo.
+
+## Registro anterior · 23/12/2026
 projeto-base 0.4.0 | TECH-002 | Orquestrador | Em review. Após cadastro pelo usuário, ID 1 confirmado em db_rcayres, projeto_base.tb_saudacao. JDBC, smoke e Angular aprovados na sessão local (PID 23272). Aguardando aceite humano. Sem implantação remota. Consulte docs/reviews/TECH-002.md e docs/testes/TECH-002.md. TECH-001 segue sem novo aceite registrado.
 
 ## Histórico

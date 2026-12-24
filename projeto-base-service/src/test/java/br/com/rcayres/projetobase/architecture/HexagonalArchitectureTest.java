@@ -9,6 +9,9 @@ import org.junit.jupiter.api.Test;
 import org.springframework.web.bind.annotation.RestController;
 
 import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAPackage;
+import static com.tngtech.archunit.core.domain.JavaClass.Predicates.assignableTo;
+import static com.tngtech.archunit.core.domain.JavaClass.Predicates.simpleNameEndingWith;
+import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAnyPackage;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
@@ -16,57 +19,65 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class HexagonalArchitectureTest {
     private static final String ROOT = Application.class.getPackageName();
-    private static final String DOMAIN = ROOT + ".domain..";
-    private static final String APP = ROOT + ".application..";
-    private static final String IN = ROOT + ".application.port.in..";
-    private static final String OUT = ROOT + ".application.port.out..";
+    private static final String DOMAIN = ROOT + ".model..";
+    private static final String APP = ROOT + ".service..";
+    private static final String PORT = ROOT + ".port..";
+    private static final String EXCEPTION = ROOT + ".exception..";
     // O Maven usa target/<versão>/classes, fora dos padrões de exclusão de testes.
     private static final JavaClasses PRODUCTION = new ClassFileImporter()
             .importUrl(Application.class.getProtectionDomain().getCodeSource().getLocation());
 
     private static ArchRule coreBoundary(String... packages) {
-        return classes().that().resideInAnyPackage(packages).should()
-                .onlyDependOnClassesThat().resideInAnyPackage(
-                        "java.lang..", "java.math..", "java.time..", "java.util..", DOMAIN, APP);
+        var exceptions = resideInAPackage(EXCEPTION).and(assignableTo(Throwable.class));
+        return classes().that(resideInAnyPackage(packages).or(exceptions)).should()
+                .onlyDependOnClassesThat(resideInAnyPackage(
+                        "java.lang..", "java.math..", "java.time..", "java.util..", DOMAIN, APP, PORT)
+                        .or(exceptions));
     }
 
     @Test
     void nucleoUsaSomenteJavaENucleo() {
-        coreBoundary(DOMAIN, APP).check(PRODUCTION);
-        noClasses().that().resideInAPackage(DOMAIN).should()
-                .dependOnClassesThat().resideInAPackage(APP).check(PRODUCTION);
+        coreBoundary(DOMAIN, APP, PORT).check(PRODUCTION);
+        noClasses().that(resideInAPackage(DOMAIN).or(
+                resideInAPackage(EXCEPTION).and(assignableTo(Throwable.class)))).should()
+                .dependOnClassesThat().resideInAnyPackage(APP, PORT).check(PRODUCTION);
     }
 
     @Test
     void portasSaoContratosSemImplementacaoConcreta() {
-        classes().that().resideInAnyPackage(IN, OUT).should().beInterfaces().check(PRODUCTION);
-        noClasses().that().resideInAnyPackage(IN, OUT).should()
-                .dependOnClassesThat().resideInAPackage("..application.service..").check(PRODUCTION);
+        classes().that().resideInAPackage(PORT).should().beInterfaces()
+                .andShould().haveNameMatching(".*[.][^.]+Port(In|Out)").check(PRODUCTION);
+        noClasses().that().resideInAPackage(PORT).should()
+                .dependOnClassesThat().resideInAPackage(APP).check(PRODUCTION);
+        classes().that().resideInAPackage(ROOT + ".dto..").should()
+                .haveNameMatching(".*[.][^.]+(Request|Response)").check(PRODUCTION);
     }
 
     @Test
     void controladoresInvocamPortasDeEntrada() {
+        String controller = ROOT + ".controller..";
         classes().that().areAnnotatedWith(RestController.class).should()
-                .resideInAPackage("..adapter.in.rest.controller..").andShould()
-                .dependOnClassesThat().resideInAPackage(IN).check(PRODUCTION);
-        noClasses().that().resideInAPackage("..adapter.in..").should()
-                .dependOnClassesThat().resideInAnyPackage(
-                        OUT, "..application.service..", "..adapter.out..", ROOT + ".config..")
+                .resideInAPackage(controller).andShould()
+                .dependOnClassesThat(resideInAPackage(PORT).and(simpleNameEndingWith("PortIn")))
+                .check(PRODUCTION);
+        noClasses().that().resideInAnyPackage(controller, ROOT + ".dto..", EXCEPTION, ROOT + ".filter..")
+                .should().dependOnClassesThat(resideInAnyPackage(APP, ROOT + ".repository..",
+                        ROOT + ".entity..", ROOT + ".mapper..", ROOT + ".config..")
+                        .or(resideInAPackage(PORT).and(simpleNameEndingWith("PortOut"))))
                 .check(PRODUCTION);
     }
 
     @Test
     void adaptadoresDeSaidaImplementamPortasDoNucleo() {
         var adapters = PRODUCTION.stream()
-                .filter(resideInAPackage(ROOT + ".adapter.out.."))
-                .filter(type -> !type.isAnnotatedWith(jakarta.persistence.Entity.class))
+                .filter(resideInAPackage(ROOT + ".repository.."))
                 .filter(JavaClass::isTopLevelClass)
-                .filter(type -> !type.isInterface() && !type.isRecord()
-                        && !type.isEnum() && !type.getSimpleName().endsWith("Mapper"))
+                .filter(type -> !type.isInterface())
                 .toList();
         assertFalse(adapters.isEmpty(), "Esperado adaptador de saída na aplicação de referência");
         for (var adapter : adapters) {
-            assertTrue(adapter.getAllRawInterfaces().stream().anyMatch(resideInAPackage(OUT)),
+            assertTrue(adapter.getAllRawInterfaces().stream().anyMatch(
+                    resideInAPackage(PORT).and(simpleNameEndingWith("PortOut"))),
                     () -> adapter.getName() + " precisa implementar uma porta de saída");
         }
     }
