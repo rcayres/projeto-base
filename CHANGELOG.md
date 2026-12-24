@@ -1,5 +1,8 @@
 # Histórico do produto
 
+## Não publicado · TECH-003 · 24/12/2026
+- Reorganização dos pacotes Java e do gerador. Atualizar imports de consumidores Java conforme ADR-003. Contratos HTTP preservados. Versão mantida em 0.4.0.
+
 ## 0.4.0 em validação · TECH-002 · 23/12/2026
 - Módulos projeto-base-service e projeto-base-frontend, raiz lógica projeto-base, pacote br.com.rcayres.projetobase. Atualizar referências de IDE e scripts externos.
 - GET /api/saudacao/{id} e consulta do registro 1 no Angular. O endpoint legado permanece. O perfil local agora depende de PostgreSQL e credencial externa, sem criação de tabelas. Consulte docs/tecnica/banco-dados.md.

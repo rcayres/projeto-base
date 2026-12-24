@@ -9,3 +9,6 @@ Raiz única por produto. AGENTS.md e agentes/ orientam o trabalho. Demandas, dec
 
 Consulte ../tecnica/arquitetura.md, ambiente.md, infraestrutura.md, contratos-api.md, operacao.md e seguranca.md no mesmo diretório técnico. O estado transitório pertence a PROJECT_STATUS.md na raiz. Termos: HU é história de usuário, CA é critério de aceitação e ADR registra uma decisão arquitetural.
 
+
+## Organização do backend
+TECH-003 mantém o núcleo hexagonal com port, model e service. O controller usa PortIn e o adaptador em repository implementa PortOut. Consulte a [arquitetura](../tecnica/arquitetura.md).
