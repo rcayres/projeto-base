@@ -1,7 +1,6 @@
 package br.com.rcayres.projetobase.exception;
 
 import br.com.rcayres.projetobase.dto.ErroResponse;
-import br.com.rcayres.projetobase.exception.SaudacaoNaoEncontradaException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.transaction.CannotCreateTransactionException;
